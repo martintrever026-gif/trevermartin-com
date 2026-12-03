@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Trever Martin — trevermartin.com</title>
+<style>
+  :root{
+    --bg:#f6f6f4; --surface:#ffffff; --surface2:#eef0ec;
+    --ink:#182230; --muted:#5a6577; --line:#d9ddd6;
+    --navy:#1c2f4a; --navy-ink:#ffffff;
+    --accent:#9a5b13; --accent-bg:#fdf3e3;
+    --ok:#166534; --ok-bg:#ecfdf3;
+    --warn:#92400e; --warn-bg:#fff7e8; --warn-line:#e8c07a;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#11151c; --surface:#1a202b; --surface2:#222a38;
+      --ink:#eef1f6; --muted:#a7b0bf; --line:#333d4d;
+      --navy:#0f1a2c; --navy-ink:#eef1f6;
+      --accent:#e0a44a; --accent-bg:#2c2417;
+      --ok:#7fd6a0; --ok-bg:#16281d;
+      --warn:#f0c078; --warn-bg:#2c2417; --warn-line:#6b5426;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:16px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+  a{color:var(--navy)}
+  @media (prefers-color-scheme: dark){ a{color:#9db8dd} }
+  button,[role="button"],a.btn{min-height:44px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header.site{background:var(--navy);color:var(--navy-ink);position:sticky;top:0;z-index:20}
+  .header-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0}
+  .brand{font-family:Georgia,serif;font-size:20px;font-weight:700;letter-spacing:.2px;color:var(--navy-ink);text-decoration:none}
+  .brand small{display:block;font-family:-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  nav.main{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px}
+  nav.main a{color:var(--navy-ink);text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+  nav.main a:hover,nav.main a.active{background:rgba(255,255,255,.14)}
+
+  /* Views */
+  .view{display:none;padding:36px 0 56px}
+  .view.active{display:block}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  .lede{font-size:19px;color:var(--muted);max-width:680px;margin:14px 0 0}
+  h1.page{font-size:40px}
+  h2.sec{font-size:26px;margin:0 0 12px}
+  p{margin:0 0 14px}
+  .muted{color:var(--muted)}
+
+  /* Home hero */
+  .hero{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:36px 32px;margin-bottom:28px}
+  .hero h1{font-size:42px;max-width:640px}
+  .hero .lede{max-width:620px}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:760px){ .grid.cols2{grid-template-columns:1fr 1fr} .grid.cols3{grid-template-columns:1fr 1fr 1fr} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px}
+  .card h3{font-size:21px}
+  .card p{color:var(--muted);font-size:15px}
+  .card .spacer{flex:1}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;width:fit-content}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;border-radius:10px;padding:13px 22px;border:1px solid transparent;cursor:pointer;text-align:center}
+  .btn-primary{background:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-primary{background:#2f4a73} }
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-buy{background:#166534;color:#fff;width:100%;font-size:17px;padding:16px 20px;line-height:1.45;flex-direction:column;gap:2px}
+  .btn-buy .sub{font-size:13px;font-weight:600;opacity:.92}
+  .btn[aria-disabled="true"]{cursor:default}
+
+  /* Info boxes */
+  .box{border-radius:var(--radius);padding:20px 22px;margin:18px 0;border:1px solid var(--line);background:var(--surface)}
+  .box h3{font-size:19px;margin-bottom:8px}
+  .box p:last-child{margin-bottom:0}
+  .box.guarantee{border-color:#b7dcc2;background:var(--ok-bg)}
+  .box.guarantee h3{color:var(--ok)}
+  .box.notice{border-color:var(--warn-line);background:var(--warn-bg)}
+  .box.notice h3{color:var(--warn)}
+  .placeholder{display:inline-block;background:var(--warn-bg);border:1px dashed var(--warn-line);color:var(--warn);font-weight:700;border-radius:8px;padding:2px 10px;font-size:15px}
+  .placeholder-block{display:block;background:var(--warn-bg);border:1px dashed var(--warn-line);color:var(--warn);font-weight:600;border-radius:10px;padding:14px 16px;margin:12px 0;font-size:15px}
+
+  .price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 4px}
+  .price-label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  ul.clean{margin:0 0 14px;padding-left:20px}
+  ul.clean li{margin-bottom:8px}
+  ul.checklist{list-style:none;margin:0;padding:0}
+  ul.checklist li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  ul.checklist li:last-child{border-bottom:none}
+  .status{flex:none;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-top:2px}
+  .status.done{background:var(--ok-bg);color:var(--ok);border:1px solid #b7dcc2}
+  .status.todo{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line)}
+  ul.checklist .what{font-weight:600}
+  ul.checklist .detail{color:var(--muted);font-size:14px}
+
+  .legal-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .legal-block address{font-style:normal;font-size:18px;line-height:1.7}
+  dl.facts{display:grid;grid-template-columns:1fr;gap:6px 20px;margin:0}
+  @media(min-width:640px){ dl.facts{grid-template-columns:180px 1fr} }
+  dl.facts dt{font-weight:700;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+  dl.facts dd{margin:0 0 12px}
+
+  .download-box{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px 24px;margin:20px 0}
+  .withdrawal{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 22px;text-align:center;font-size:19px;font-weight:700;margin:20px 0}
+  @media (prefers-color-scheme: dark){ .withdrawal{background:#2f4a73} }
+
+  .pagefoot{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px}
+  footer.site{background:var(--navy);color:var(--navy-ink);padding:28px 0 36px;margin-top:8px}
+  footer.site a{color:var(--navy-ink)}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:24px 48px}
+  .foot-grid h4{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-family:-apple-system,sans-serif}
+  .foot-grid ul{list-style:none;margin:0;padding:0}
+  .foot-grid li{margin-bottom:6px}
+  .foot-grid a{text-decoration:none;font-size:15px;display:inline-block;padding:4px 0;min-height:32px}
+  .foot-grid a:hover{text-decoration:underline}
+  .foot-note{margin-top:22px;font-size:13px;opacity:.8;max-width:720px}
+  section.block{margin:34px 0}
+  .steps{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){ .steps{grid-template-columns:1fr 1fr 1fr} }
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .step .n{font-family:Georgia,serif;font-size:28px;color:var(--accent);font-weight:700}
+  @media(max-width:560px){ h1.page{font-size:32px} .hero h1{font-size:32px} .hero{padding:26px 20px} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="#/home" data-nav="home">Trever Martin<small>trevermartin.com</small></a>
+    <nav class="main" aria-label="Main">
+      <a href="#/home" data-nav="home">Home</a>
+      <a href="#/digital-products-made-simple" data-nav="digital-products-made-simple">Digital Products Made Simple</a>
+      <a href="#/ai-side-hustle" data-nav="ai-side-hustle">AI Side Hustle</a>
+      <a href="#/martins-receptionist" data-nav="martins-receptionist">Martin's Receptionist</a>
+      <a href="#/legal-information" data-nav="legal-information">Legal Information</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <p class="kicker">Trever Martin</p>
+      <h1>Practical digital products, and an AI receptionist for auto repair shops.</h1>
+      <p class="lede">Two digital guides sold through Digistore24, plus Martin's Receptionist — an AI phone receptionist being built for Frontline, an automotive repair shop.</p>
+    </div>
+
+    <div class="grid cols2">
+      <article class="card">
+        <span class="tag">Digital guide · Download</span>
+        <h3>Digital Products Made Simple</h3>
+        <p>A digital guide on the subject of creating and selling digital products, written for beginners.</p>
+        <div class="spacer"></div>
+        <p><span class="price-label">Price</span><br><strong style="font-size:20px">$37.00</strong></p>
+        <a class="btn btn-primary" href="#/digital-products-made-simple">See the full sales page</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Digital guide · Download</span>
+        <h3>AI Side Hustle</h3>
+        <p>A digital guide on the subject of starting a side hustle using AI tools, written for beginners.</p>
+        <div class="spacer"></div>
+        <p><span class="price-label">Price</span><br><strong style="font-size:20px">$19.99</strong></p>
+        <a class="btn btn-primary" href="#/ai-side-hustle">See the full sales page</a>
+      </article>
+    </div>
+
+    <section class="block">
+      <div class="card" style="flex-direction:column">
+        <span class="tag">Service in development</span>
+        <h3>Martin's Receptionist</h3>
+        <p>An AI receptionist for automotive repair shops — built for Frontline — that answers the phone, helps callers, and books appointments so the shop doesn't miss calls while the team is working on cars.</p>
+        <div><a class="btn btn-ghost" href="#/martins-receptionist">Learn about Martin's Receptionist</a></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec">How buying a guide works</h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><p><strong>Order through Digistore24.</strong> Every “Buy now” button on this site goes to that product's Digistore24 order form. No other payment system is used.</p></div>
+        <div class="step"><div class="n">2</div><p><strong>Download your product.</strong> Both guides are digital products, delivered by download. After your order, you land on the download page for the product you bought.</p></div>
+        <div class="step"><div class="n">3</div><p><strong>Covered for 60 days.</strong> Every guide is covered by a 60-day money-back guarantee, stated in full on its sales page.</p></div>
+      </div>
+    </section>
+
+    <div class="pagefoot">
+      <span>Seller: Trever Martin, 9275 Capron Rd, Lee Center, New York 13363, US</span>
+      <a href="#/legal-information">Legal Information</a>
+    </div>
+  </section>
+
+  <!-- ============ SALES: 729805 ============ -->
+  <section class="view" id="view-digital-products-made-simple">
+    <p class="kicker">Digital product · Digistore24 product 729805</p>
+    <h1 class="page">Digital Products Made Simple</h1>
+    <p class="lede">A digital guide on the subject of creating and selling digital products, written for beginners.</p>
+
+    <section class="block">
+      <h2 class="sec">About this product and its subject</h2>
+      <p>“Digital Products Made Simple” is a digital guide about digital products. A digital product is something created in digital form — such as an ebook, a guide, or a similar downloadable — that is sold and delivered to customers as a download, with nothing physical to print, pack, or ship.</p>
+      <p>The subject this guide covers is the process of creating and selling digital products: what digital products are, how one is put together, and how it is offered for sale and delivered to buyers by download. It is aimed at beginners who are new to the subject.</p>
+      <h3 style="font-size:19px;margin:18px 0 8px">Product description (as shown on the Digistore24 order form)</h3>
+      <p>Digital products made simple is a digital guide that explains, in simple, easy-to-follow steps, how to create and sell digital products. It is a digital product delivered as a download. Price: $37.00. After purchase, you will receive the download and can start right away. Support: tmartintrucking@gmail.com. This product comes with a 60-day money-back guarantee.</p>
+    </section>
+
+    <div class="box">
+      <h3>Delivery method</h3>
+      <p><strong>This is a digital product, delivered by download.</strong> There is no physical item and nothing is shipped. After your order is completed through Digistore24, you are taken to the download page for this product, where you can download it right away.</p>
+      <p><strong>Your file:</strong> Digital_Product_Made_Simple.pdf — up to 5 downloads within 90 days of purchase.</p>
+    </div>
+
+    <div class="box guarantee">
+      <h3>60-Day Money-Back Guarantee</h3>
+      <p>This product is covered by a <strong>60-day money-back guarantee</strong>. If you are not satisfied, you can request a refund within 60 days of purchase. The guarantee period is 60 days — no more than 60 days.</p>
+    </div>
+
+    <section class="block">
+      <h2 class="sec">Price &amp; ordering</h2>
+      <div class="price-row">
+        <span class="price-label">Price</span>
+        <strong style="font-size:24px">$37.00</strong>
+      </div>
+      <p class="muted">This price matches the price set in Digistore24 for this product. Ordering is handled only by Digistore24. There are no links to any other payment system on this page.</p>
+      <a class="btn btn-buy" href="https://www.checkout-ds24.com/product/729805">
+        <span>Buy Now — $37.00</span>
+      </a>
+      <p class="muted" style="margin-top:10px;font-size:14px">Sold and delivered via Digistore24. After ordering, you will be taken to the <a href="#/digital-products-made-simple-download">download page for this product</a>.</p>
+    </section>
+
+    <div class="pagefoot">
+      <span>Seller: Trever Martin, 9275 Capron Rd, Lee Center, New York 13363, US</span>
+      <a href="#/legal-information">Legal Information</a>
+    </div>
+  </section>
+
+  <!-- ============ THANK YOU: 729805 ============ -->
+  <section class="view" id="view-digital-products-made-simple-download">
+    <p class="kicker">Order complete · Digistore24 product 729805</p>
+    <h1 class="page">Thank you — download your product</h1>
+    <p class="lede">Thank you for your order of <strong>Digital Products Made Simple</strong>. Your product is ready below.</p>
+
+    <div class="withdrawal">The withdrawal from your account will be done by Digistore24</div>
+
+    <div class="download-box">
+      <h2 class="sec">Your download</h2>
+      <p><strong>Delivery method:</strong> This is a digital product, delivered by download. Use the button below to download your copy of Digital Products Made Simple.</p>
+      <p><strong>Your file:</strong> Digital_Product_Made_Simple.pdf — up to 5 downloads within 90 days of purchase.</p>
+      <span class="placeholder-block">Download link — to be added: connect this button to the actual product file so customers get access here immediately after purchase.</span>
+      <!-- Replace href="#" with the real product download URL before submitting for approval. -->
+      <a class="btn btn-primary" href="#" aria-disabled="true" onclick="return false;" style="width:100%">Download Digital Products Made Simple</a>
+      <p class="muted" style="margin-top:12px;font-size:14px">If your download doesn't start, or you lose access to this page, contact the seller using the details on the <a href="#/legal-information">Legal Information</a> page.</p>
+    </div>
+
+    <div class="box guarantee">
+      <h3>60-Day Money-Back Guarantee</h3>
+      <p>Your purchase is covered by a <strong>60-day money-back guarantee</strong>. If you are not satisfied, you can request a refund within 60 days of purchase.</p>
+    </div>
+
+    <div class="box">
+      <h3>About your payment</h3>
+      <p>The withdrawal from your account will be done by Digistore24. Digistore24 is the seller of record for this order and handled your payment. No other payment system was used.</p>
+    </div>
+
+    <div class="pagefoot">
+      <span>Seller: Trever Martin, 9275 Capron Rd, Lee Center, New York 13363, US</span>
+      <a href="#/legal-information">Legal Information</a>
+      <a href="#/digital-products-made-simple">Back to the sales page</a>
+    </div>
+  </section>
+
+  <!-- ============ SALES: 738216 ============ -->
+  <section class="view" id="view-ai-side-hustle">
+    <p class="kicker">Digital product · Digistore24 product 738216</p>
+    <h1 class="page">AI Side Hustle</h1>
+    <p class="lede">“AI Side Hustles: A Beginner's Guide to Making Money Online” — an e-book delivered as a download.</p>
+
+    <section class="block">
+      <h2 class="sec">About this product</h2>
+      <p>“AI Side Hustles: A Beginner's Guide to Making Money Online” is an e-book about using AI tools to start a side hustle, written for beginners. It is a digital product, delivered as a download.</p>
+      <p><strong>Price: $19.99.</strong> This product comes with a 60-day money-back guarantee.</p>
+    </section>
+
+    <div class="box">
+      <h3>Delivery method</h3>
+      <p><strong>This is a digital product, delivered by download.</strong> There is no physical item and nothing is shipped. After your order is completed through Digistore24, you are taken to the download page for this product, where you can download it right away.</p>
+      <p><strong>Your file:</strong> AI_Side_Hustles_Beginners_Guide.pdf — up to 5 downloads within 90 days of purchase.</p>
+    </div>
+
+    <div class="box guarantee">
+      <h3>60-Day Money-Back Guarantee</h3>
+      <p>This product is covered by a <strong>60-day money-back guarantee</strong>. If you are not satisfied, you can request a refund within 60 days of purchase. The guarantee period is 60 days — no more than 60 days.</p>
+    </div>
+
+    <section class="block">
+      <h2 class="sec">Price &amp; ordering</h2>
+      <div class="price-row">
+        <span class="price-label">Price</span>
+        <strong style="font-size:24px">$19.99</strong>
+      </div>
+      <p class="muted">This price matches the price set in Digistore24 for this product. Ordering is handled only by Digistore24. There are no links to any other payment system on this page.</p>
+      <a class="btn btn-buy" href="https://www.checkout-ds24.com/product/738216">
+        <span>Buy Now — $19.99</span>
+      </a>
+      <p class="muted" style="margin-top:10px;font-size:14px">Sold and delivered via Digistore24. After ordering, you will be taken to the <a href="#/ai-side-hustle-download">download page for this product</a>.</p>
+    </section>
+
+    <div class="pagefoot">
+      <span>Seller: Trever Martin, 9275 Capron Rd, Lee Center, New York 13363, US</span>
+      <a href="#/legal-information">Legal Information</a>
+    </div>
+  </section>
+
+  <!-- ============ THANK YOU: 738216 ============ -->
+  <section class="view" id="view-ai-side-hustle-download">
+    <p class="kicker">Order complete · Digistore24 product 738216</p>
+    <h1 class="page">Thank you — download your product</h1>
+    <p class="lede">Thank you for your order of <strong>AI Side Hustle</strong>. Your product is ready below.</p>
+
+    <div class="withdrawal">The withdrawal from your account will be done by Digistore24</div>
+
+    <div class="download-box">
+      <h2 class="sec">Your download</h2>
+      <p><strong>Delivery method:</strong> This is a digital product, delivered by download. Use the button below to download your copy of AI Side Hustle.</p>
+      <p><strong>Your file:</strong> AI_Side_Hustles_Beginners_Guide.pdf — up to 5 downloads within 90 days of purchase.</p>
+      <span class="placeholder-block">Download link — to be added: connect this button to the actual product file so customers get access here immediately after purchase.</span>
+      <!-- Replace href="#" with the real product download URL before submitting for approval. -->
+      <a class="btn btn-primary" href="#" aria-disabled="true" onclick="return false;" style="width:100%">Download AI Side Hustle</a>
+      <p class="muted" style="margin-top:12px;font-size:14px">If your download doesn't start, or you lose access to this page, contact the seller using the details on the <a href="#/legal-information">Legal Information</a> page.</p>
+    </div>
+
+    <div class="box guarantee">
+      <h3>60-Day Money-Back Guarantee</h3>
+      <p>Your purchase is covered by a <strong>60-day money-back guarantee</strong>. If you are not satisfied, you can request a refund within 60 days of purchase.</p>
+    </div>
+
+    <div class="box">
+      <h3>About your payment</h3>
+      <p>The withdrawal from your account will be done by Digistore24. Digistore24 is the seller of record for this order and handled your payment. No other payment system was used.</p>
+    </div>
+
+    <div class="pagefoot">
+      <span>Seller: Trever Martin, 9275 Capron Rd, Lee Center, New York 13363, US</span>
+      <a href="#/legal-information">Legal Information</a>
+      <a href="#/ai-side-hustle">Back to the sales page</a>
+    </div>
+  </section>
+
+  <!-- ============ RECEPTIONIST ============ -->
+  <section class="view" id="view-martins-receptionist">
+    <p class="kicker">Service · In development</p>
+    <h1 class="page">Martin's Receptionist</h1>
+    <p class="lede">An AI receptionist for automotive repair shops — built for Frontline — so a shop never misses a customer's call while the team is under a hood.</p>
+
+    <section class="block">
+      <h2 class="sec">What it does</h2>
+      <ul class="clean">
+        <li><strong>Answers the phone for the shop</strong> — greets callers and handles the call when no one at the front desk can pick up.</li>
+        <li><strong>Helps callers with the basics</strong> — the everyday questions customers call an auto repair shop with.</li>
+        <li><strong>Books appointments</strong> — helps callers get scheduled instead of hanging up and calling the next shop.</li>
+      </ul>
+      <p>Martin's Receptionist is being built and tested for Frontline, an automotive repair shop. It is currently in development and is not yet taking live customer calls.</p>
+    </section>
+
+    <section class="block">
+      <h2 class="sec">Who it's being built for</h2>
+      <p>Small and independent automotive repair shops that lose business when calls go unanswered during busy hours — starting with Frontline.</p>
+      <span class="placeholder-block">Pricing and sign-up — to be added when Martin's Receptionist opens to paying customers. There is no checkout on this page today.</span>
+    </section>
+
+    <div class="pagefoot">
+      <span>Trever Martin, 9275 Capron Rd, Lee Center, New York 13363, US</span>
+      <a href="#/legal-information">Legal Information</a>
+    </div>
+  </section>
+
+  <!-- ============ LEGAL ============ -->
+  <section class="view" id="view-legal-information">
+    <p class="kicker">Legal</p>
+    <h1 class="page">Legal Information</h1>
+    <p class="lede">Complete company information for the seller of the digital products on this website.</p>
+
+    <section class="block">
+      <div class="legal-block">
+        <dl class="facts">
+          <dt>Company name</dt>
+          <dd><strong>Trever Martin</strong></dd>
+          <dt>Address</dt>
+          <dd>
+            <address>
+              Trever Martin<br>
+              9275 Capron Rd<br>
+              Lee Center, New York 13363<br>
+              US
+            </address>
+          </dd>
+          <dt>VAT ID</dt>
+          <dd><span class="placeholder">VAT ID — to be confirmed</span></dd>
+          <dt>Products sold</dt>
+          <dd>Digital Products Made Simple (Digistore24 product 729805) and AI Side Hustle (Digistore24 product 738216), sold and delivered via Digistore24 as digital downloads.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec">Selling &amp; delivery terms shown on this site</h2>
+      <ul class="clean">
+        <li>All products on this site are <strong>digital products, delivered by download</strong>. Nothing physical is shipped.</li>
+        <li>Orders and payments are handled <strong>only by Digistore24</strong>. The withdrawal from your account will be done by Digistore24.</li>
+        <li>Each product is covered by a <strong>60-day money-back guarantee</strong> — no more than 60 days.</li>
+        <li>Prices shown on each sales page match the prices set in Digistore24 for that product.</li>
+      </ul>
+    </section>
+
+    <div class="pagefoot">
+      <a href="#/home">Home</a>
+      <a href="#/digital-products-made-simple">Digital Products Made Simple</a>
+      <a href="#/ai-side-hustle">AI Side Hustle</a>
+      <a href="#/martins-receptionist">Martin's Receptionist</a>
+    </div>
+  </section>
+
+  <!-- ============ APPROVAL CHECKLIST ============ -->
+  <section class="view" id="view-approval-checklist">
+    <p class="kicker">For Trever · Before submitting</p>
+    <h1 class="page">Digistore24 approval checklist</h1>
+    <p class="lede">Everything Digistore24 asked for in their November 27 emails, and where it stands on this site. <strong>Do not submit for approval until every item below says Done.</strong></p>
+    <div class="box notice">
+      <h3>Approval status in Digistore24: Pending</h3>
+      <p>Both products — 729805 Digital Products Made Simple and 738216 AI Side Hustle — already show approval status <strong>“Pending”</strong> in Digistore24. Approval was re-requested on <strong>November 27, 2026</strong>.</p>
+    </div>
+
+    <section class="block">
+      <div class="legal-block">
+        <ul class="checklist">
+          <li><span class="status done">Done</span><div><div class="what">Home page</div><div class="detail">Live — links to both products and Martin's Receptionist.</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">Complete sales page for each product</div><div class="detail">729805 Digital Products Made Simple and 738216 AI Side Hustle.</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">Product description for 729805 — on the sales page and on the Digistore24 order form</div><div class="detail">The exact description from the Digistore24 order form is now shown on the sales page: “Digital products made simple is a digital guide that explains, in simple, easy-to-follow steps, how to create and sell digital products. It is a digital product delivered as a download. Price: $37.00. After purchase, you will receive the download and can start right away. Support: tmartintrucking@gmail.com. This product comes with a 60-day money-back guarantee.”</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">Thank-you / download page for each product</div><div class="detail">One per product, linked from its sales page.</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">“The withdrawal from your account will be done by Digistore24” on the download pages</div><div class="detail">Shown in a large banner and again in the payment section on both download pages.</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">Delivery method stated on sales and thank-you pages</div><div class="detail">“Digital product, delivered by download” — stated on all four product pages, with the real delivery details from Digistore24: 729805 delivers Digital_Product_Made_Simple.pdf and 738216 delivers AI_Side_Hustles_Beginners_Guide.pdf, each up to 5 downloads within 90 days.</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">60-day money-back guarantee on the sales pages</div><div class="detail">Confirmed in Digistore24 for both products. Stated as 60 days — no more than 60 days — on both sales pages and both download pages.</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">Legal Information page, linked from every page</div><div class="detail">In the top navigation, the footer of every page, and at the foot of every page view.</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">Company name and address on the Legal Information page</div><div class="detail">Trever Martin, 9275 Capron Rd, Lee Center, New York 13363, US.</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">No links to any other payment system</div><div class="detail">No other payment system is linked or named anywhere on the sales or thank-you pages — only Digistore24.</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">Prices on the sales pages match Digistore24 exactly</div><div class="detail">Verified from the Digistore24 vendor dashboard: 729805 Digital Products Made Simple is $37.00 and 738216 AI Side Hustle is $19.99. Those exact prices are now shown on the home page and on both sales pages.</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">Buy Now buttons link to the correct Digistore24 order forms</div><div class="detail">729805 Buy Now links to https://www.checkout-ds24.com/product/729805 and 738216 Buy Now links to https://www.checkout-ds24.com/product/738216 — the order-form links from the Digistore24 dashboard.</div></div></li>
+          <li><span class="status done">Done</span><div><div class="what">Upsell price and conditions on the Buy Now button</div><div class="detail">Neither product has an upsell in Digistore24, so there is no upsell price to show. The upsell placeholder has been removed and no upsell price appears on either Buy Now button.</div></div></li>
+          <li><span class="status todo">To do</span><div><div class="what">VAT ID on the Legal Information page</div><div class="detail">Shown as a placeholder until the VAT ID is confirmed.</div></div></li>
+          <li><span class="status todo">To do</span><div><div class="what">Download pages give the customer access to the product</div><div class="detail">Download buttons are in place — connect each one to its actual product file.</div></div></li>
+          <li><span class="status todo">To do</span><div><div class="what">Product description on the Digistore24 order form for 738216</div><div class="detail">The description field inside Digistore24 for 738216 is blank and still needs adding there. The product itself is “AI Side Hustles: A Beginner's Guide to Making Money Online”, an e-book delivered as a download (AI_Side_Hustles_Beginners_Guide.pdf), priced at $19.99 — that is what is shown on this site's sales page.</div></div></li>
+          <li><span class="status todo">To do</span><div><div class="what">Digistore24 can access / examine the product</div><div class="detail">Make sure Digistore24 has access to examine both products, as they required.</div></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="pagefoot">
+      <a href="#/legal-information">Legal Information</a>
+      <a href="#/home">Home</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#/digital-products-made-simple">Digital Products Made Simple</a></li>
+          <li><a href="#/ai-side-hustle">AI Side Hustle</a></li>
+          <li><a href="#/martins-receptionist">Martin's Receptionist</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>After you order</h4>
+        <ul>
+          <li><a href="#/digital-products-made-simple-download">Download: Digital Products Made Simple</a></li>
+          <li><a href="#/ai-side-hustle-download">Download: AI Side Hustle</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#/legal-information"><strong>Legal Information</strong></a></li>
+          <li><a href="#/approval-checklist">Digistore24 Approval Checklist</a></li>
+          <li><a href="#/home">Home</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">Trever Martin · 9275 Capron Rd, Lee Center, New York 13363, US · Digital products on this site are sold and delivered by download via Digistore24. The withdrawal from your account will be done by Digistore24.</p>
+  </div>
+</footer>
+
+<script>
+  var routes = {
+    "home": "view-home",
+    "digital-products-made-simple": "view-digital-products-made-simple",
+    "digital-products-made-simple-download": "view-digital-products-made-simple-download",
+    "ai-side-hustle": "view-ai-side-hustle",
+    "ai-side-hustle-download": "view-ai-side-hustle-download",
+    "martins-receptionist": "view-martins-receptionist",
+    "legal-information": "view-legal-information",
+    "approval-checklist": "view-approval-checklist"
+  };
+  var navFor = {
+    "digital-products-made-simple-download": "digital-products-made-simple",
+    "ai-side-hustle-download": "ai-side-hustle",
+    "approval-checklist": "home"
+  };
+  function currentRoute(){
+    var h = (location.hash || "#/home").replace(/^#\/?/, "").split("?")[0];
+    return routes[h] ? h : "home";
+  }
+  function render(){
+    var r = currentRoute();
+    var views = document.querySelectorAll(".view");
+    for (var i = 0; i < views.length; i++) views[i].classList.remove("active");
+    document.getElementById(routes[r]).classList.add("active");
+    var navKey = navFor[r] || r;
+    var links = document.querySelectorAll("nav.main a");
+    for (var j = 0; j < links.length; j++) {
+      links[j].classList.toggle("active", links[j].getAttribute("data-nav") === navKey);
+    }
+    window.scrollTo(0, 0);
+    var titles = {
+      "home": "Trever Martin — trevermartin.com",
+      "digital-products-made-simple": "Digital Products Made Simple — Trever Martin",
+      "digital-products-made-simple-download": "Thank You & Download — Digital Products Made Simple",
+      "ai-side-hustle": "AI Side Hustle — Trever Martin",
+      "ai-side-hustle-download": "Thank You & Download — AI Side Hustle",
+      "martins-receptionist": "Martin's Receptionist — Trever Martin",
+      "legal-information": "Legal Information — Trever Martin",
+      "approval-checklist": "Digistore24 Approval Checklist — Trever Martin"
+    };
+    document.title = titles[r] || titles.home;
+  }
+  window.addEventListener("hashchange", render);
+  render();
+</script>
+</body>
+</html>
